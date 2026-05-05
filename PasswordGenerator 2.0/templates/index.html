@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            background: #1e1e2e;
+            color: white;
+        }
+        h1 { text-align: center; color: #cba6f7; }
+        .card { background: #313244; padding: 30px; border-radius: 12px; }
+        label { display: block; margin: 10px 0 5px; }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            background: #45475a;
+            color: white;
+            font-size: 16px;
+        }
+        .checkbox-group { margin: 10px 0; }
+        .checkbox-group label { display: inline; margin-left: 8px; }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #cba6f7;
+            color: #1e1e2e;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #b4befe; }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #45475a;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: #a6e3a1;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 Password Generator</h1>
+    <div class="card">
+        <form method="POST">
+            <label>Дължина на паролата:</label>
+            <input type="number" name="length" value="12" min="4" max="64">
+            <br><br>
+            <div class="checkbox-group">
+                <input type="checkbox" name="upper" checked>
+                <label>Главни букви (A-Z)</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" name="lower" checked>
+                <label>Малки букви (a-z)</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" name="numbers" checked>
+                <label>Цифри (0-9)</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" name="special" checked>
+                <label>Специални символи (!@#$...)</label>
+            </div>
+            <button type="submit">Генерирай парола 🔑</button>
+        </form>
+        {% if password %}
+        <div class="result">{{ password }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
